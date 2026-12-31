@@ -1,0 +1,61 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.152'
+}
+
+base {
+    archivesName = "${mod_id}"
+}
+
+version = "${mod_version}+mc${mc263_version}-neoforge"
+
+dependencies {
+    implementation project(':core')
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+    options.compilerArgs.addAll(['-Xlint:all,-serial,-processing,-classfile,-deprecation', '-Werror'])
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir '../mc-26.3/src/main/java'
+            exclude '**/IsomorphFabricEntrypoint.java'
+        }
+        resources {
+            srcDir '../mc-26.3/src/main/resources'
+            exclude 'fabric.mod.json'
+        }
+    }
+}
+
+neoForge {
+    version = property('mc263_neoforge_version')
+
+    mods {
+        isomorph {
+            sourceSet sourceSets.main
+            sourceSet project(':core').sourceSets.main
+        }
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand version: project.version
+    }
+}
+
+jar {
+    dependsOn project(':core').tasks.named('classes')
+    from(project(':core').sourceSets.main.output)
+    from(rootProject.file('LICENSE'))
+}

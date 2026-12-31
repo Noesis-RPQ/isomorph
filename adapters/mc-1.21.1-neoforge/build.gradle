@@ -1,0 +1,65 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.152'
+}
+
+base {
+    archivesName = "${mod_id}"
+}
+
+version = "${mod_version}+mc${mc1211_version}-neoforge"
+
+dependencies {
+    implementation project(':core')
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+    options.compilerArgs.addAll(['-Xlint:all,-serial,-processing,-classfile,-deprecation', '-Werror'])
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir '../mc-1.21.1/src/main/java'
+            exclude '**/IsomorphFabricEntrypoint.java'
+        }
+        resources {
+            srcDir '../mc-1.21.1/src/main/resources'
+            exclude 'fabric.mod.json', 'isomorph.accesswidener'
+        }
+    }
+}
+
+neoForge {
+    version = property('mc1211_neoforge_version')
+
+    accessTransformers {
+        from file('src/main/resources/META-INF/accesstransformer.cfg')
+    }
+
+    mods {
+        isomorph {
+            sourceSet sourceSets.main
+            sourceSet project(':core').sourceSets.main
+        }
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand version: project.version
+    }
+}
+
+jar {
+    dependsOn project(':core').tasks.named('classes')
+    from(project(':core').sourceSets.main.output)
+    from(rootProject.file('LICENSE'))
+}

@@ -1,0 +1,27 @@
+allprojects {
+    group = property('maven_group')
+    version = property('mod_version')
+
+    repositories {
+        mavenCentral()
+    }
+}
+
+project(':core') {
+    apply plugin: 'java-library'
+
+    java {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release = 21
+        options.compilerArgs.addAll([
+            '-Xlint:all,-serial,-processing,-incubating',
+            '-Werror',
+            '--add-modules', 'jdk.incubator.vector'
+        ])
+    }
+}

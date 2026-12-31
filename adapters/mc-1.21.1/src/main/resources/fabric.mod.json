@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "isomorph",
+  "version": "${version}",
+  "name": "Isomorph",
+  "description": "Client-side CPU optimization companion for Minecraft.",
+  "icon": "assets/isomorph/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.isomorph.mc.IsomorphFabricEntrypoint"
+    ]
+  },
+  "mixins": [
+    "isomorph.mixins.json"
+  ],
+  "accessWidener": "isomorph.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21"
+  },
+  "suggests": {
+    "sodium": ">=0.6.0"
+  },
+  "authors": [
+    "Noesis"
+  ],
+  "license": "PolyForm-Shield-1.0.0",
+  "contact": {
+    "homepage": "https://github.com/Noesis-RPQ/isomorph",
+    "sources": "https://github.com/Noesis-RPQ/isomorph",
+    "issues": "https://github.com/Noesis-RPQ/isomorph/issues"
+  }
+}
